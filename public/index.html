@@ -1,0 +1,44 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<body>
+     <h1>Chatting APP</h1>
+<ul id= "messages"></ul>
+  <form id="myform" action="">
+    <label for="input">Message</label>
+    <input type="text" id="input" autocomplete="off"/>
+    <button id="sendbtn">Send</button>
+  </form>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io()
+  const form = document.getElementById('myform')
+  const input = document.getElementById('input')
+  const messages = document.getElementById('messages')
+
+  form.addEventListener('submit', (e)=> {
+    e.preventDefault()
+    if(input.value){
+      socket.emit('message', input.value)
+      input.value = ''
+    }
+  })
+
+
+     
+        socket.on('message', (msg) => {
+    const li = document.createElement('li')
+    const now = new Date();  
+  li.textContent = msg.toUpperCase()
+    document.getElementById("messages").appendChild(li)
+})
+
+    
+
+</script>
+</body>
+</html>
